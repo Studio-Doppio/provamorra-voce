@@ -1,0 +1,199 @@
+/* La Voce del Morra: gazzetta inventata di Prova Morra, per provare l'impiegato (impiegato-telegram.md).
+   Nessun dato vero: nomi, testi, foto e sponsor sono inventati. Una .page è un A4 verticale. */
+@font-face { font-family: "TRV"; src: url("font/StackSansHeadline.ttf"); font-weight: 200 700; }
+@font-face { font-family: "Stack"; src: url("font/StackSansHeadline.ttf"); font-weight: 200 700; }
+@page { size: A4; margin: 0; }
+:root { --cielo: #F4C95D; --blu: #B23A2E; --notte: #3B1712; --nero: #1F2124; --m: 44px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Stack", sans-serif; color: var(--nero); letter-spacing: -0.02em; -webkit-font-smoothing: antialiased; background: #d9dde0; }
+img { display: block; max-width: 100%; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; break-after: page; margin: 0 auto; }
+@media screen { .page { margin: 24px auto; } }
+
+/* Tipi */
+.trv { font-family: "TRV", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.015em; line-height: .88; font-weight: 400; }
+.stretto { letter-spacing: -0.045em; }
+.testo p { font-size: 15px; line-height: 1.4; margin-bottom: .8em; }
+.testo h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.04em; color: var(--blu); margin: 1.1em 0 .35em; }
+.somm { font-size: 22px; font-weight: 600; line-height: 1.14; letter-spacing: -0.045em; color: var(--blu); margin-bottom: 18px; }
+
+/* Apertura con foto scurita e titolo sopra, come le grafiche della partita */
+.apre { position: relative; color: #fff; background: #0b1c26 center/cover; }
+.apre::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,34,54,.6) 0%, rgba(0,34,54,.12) 38%, rgba(0,26,42,.9) 100%); }
+.apre > * { position: absolute; left: var(--m); right: var(--m); }
+.apre .occhio { top: 34px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: -0.04em; }
+.apre h1 { bottom: 30px; font-size: 54px; }
+.corpo { padding: 30px var(--m) 0; display: grid; grid-template-columns: 1.55fr 1fr; gap: 30px; }
+.corpo.pari { grid-template-columns: 1fr 1fr; }
+
+/* Blocco blu notte a lato */
+.lato { background: var(--notte); color: #fff; padding: 22px 20px; align-self: start; }
+.lato h3 { font-size: 26px; margin-bottom: 12px; color: var(--cielo); }
+.lato dl, .lato ul { font-size: 14.5px; line-height: 1.2; letter-spacing: -0.03em; list-style: none; }
+.lato dt { font-weight: 700; color: var(--cielo); margin-top: 12px; }
+.lato li { padding: 9px 0; border-top: 1px solid rgba(149,224,252,.35); display: flex; justify-content: space-between; gap: 10px; }
+.lato li b { font-family: "TRV"; font-weight: 700; font-weight: 400; white-space: nowrap; }
+.lato li small { display: block; font-size: 12px; color: var(--cielo); }
+
+.piede { position: absolute; left: var(--m); right: var(--m); bottom: 24px; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: -0.03em; color: var(--blu); }
+.piede.chiaro { color: #fff; }
+
+/* Quello che manca ancora: si vede solo in bozza (body.bozza), mai nel PDF finale */
+.manca { display: none; }
+.bozza .manca { display: inline-block; background: #FFE14D; color: #1F2124; font: 700 10.5px/1.2 "Stack", sans-serif; letter-spacing: -0.02em; text-transform: none; padding: 3px 7px; }
+.bozza .manca.sopra { position: absolute; z-index: 3; left: 10px; top: 10px; right: auto; }
+.finto { color: #8a9299; }
+
+/* 1 Copertina */
+.cop { color: #fff; background: #0b1c26 url(img/copertina.jpg) 38% center/cover; }
+.cop::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,34,54,.78) 0%, rgba(0,34,54,.18) 36%, rgba(0,34,54,.12) 58%, rgba(0,26,42,.9) 100%); }
+.cop > * { position: absolute; }
+.cop .alto { left: var(--m); right: var(--m); top: 36px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; letter-spacing: -0.045em; }
+.cop .alto img { height: 46px; }
+.cop .testata { left: 40px; top: 100px; font-size: 95px; line-height: .86; white-space: nowrap; }
+.cop .sotto { left: var(--m); right: var(--m); bottom: var(--m); display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; align-items: end; }
+.cop .sotto h2 { font-size: 52px; }
+.cop .sotto p { font-size: 16px; font-weight: 500; margin-top: 12px; line-height: 1.15; letter-spacing: -0.045em; }
+.indice { list-style: none; font-size: 14px; font-weight: 600; line-height: 1.12; letter-spacing: -0.045em; }
+.indice li { border-top: 1px solid rgba(255,255,255,.55); padding: 8px 0; display: flex; gap: 12px; }
+.indice b { font-family: "TRV"; font-weight: 700; font-weight: 400; font-size: 17px; width: 30px; flex: none; }
+
+/* 2 Sommario */
+.som { background: var(--notte); color: #fff; padding: var(--m); }
+.som h1 { font-size: 78px; color: var(--cielo); margin-top: 30px; }
+.som .intro { font-size: 20px; font-weight: 500; line-height: 1.18; letter-spacing: -0.045em; max-width: 560px; margin: 26px 0 34px; }
+.som .indice { font-size: 19px; }
+.som .indice li { border-color: rgba(149,224,252,.4); padding: 13px 0; align-items: baseline; }
+.som .indice b { font-size: 26px; width: 52px; color: var(--cielo); }
+.som .indice span { display: block; font-size: 13px; font-weight: 400; color: var(--cielo); margin-top: 3px; }
+.som .colophon { position: absolute; left: var(--m); right: var(--m); bottom: 58px; font-size: 11.5px; line-height: 1.35; color: var(--cielo); display: flex; justify-content: space-between; align-items: end; }
+.som .colophon > img { height: 62px; }
+/* La firma dello studio con la sua identità (commerciale/brand/studio-doppio): campo rosso scuro, rosso sopra,
+   Helvetica Neue maiuscolo a 16px e il logo esteso a tutta larghezza a filo del bordo, come nel footer del sito */
+.som h1 { margin-top: 10px; }
+.som .intro { margin: 20px 0 22px; }
+.som .indice li { padding: 9px 0; }
+.som .colophon { bottom: 218px; }
+.firma { position: absolute; left: 0; right: 0; bottom: 0; background: #000; color: #fff; padding: 16px var(--m) 0; font: 700 16px/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.06em; text-transform: uppercase; }
+.firma p { display: flex; justify-content: space-between; margin-bottom: 14px; }
+/* stesso tracciato del logo esteso dello studio, nel suo rosso */
+.firma img { display: block; width: 100%; height: auto; }
+
+/* 3 I nuovi volti */
+.volti { position: absolute; left: 0; right: 0; bottom: 56px; background: var(--cielo); padding: 18px var(--m) 0; }
+.volti h3 { font-size: 26px; color: var(--blu); }
+.volti .fila { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: 10px; align-items: end; }
+.volti figure { text-align: center; }
+.volti figure div { height: 128px; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; }
+.volti img { height: 128px; width: 100%; object-fit: cover; object-position: top center; }
+.volti figcaption { background: var(--blu); color: #fff; font-size: 9.6px; font-weight: 600; line-height: 1.05; padding: 5px 2px; letter-spacing: -0.03em; min-height: 30px; display: flex; align-items: center; justify-content: center; }
+
+/* 4 Campionato */
+.gare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.gara { background: var(--cielo); color: var(--blu); padding: 14px 16px; }
+.gara small { font-size: 11.5px; font-weight: 600; }
+.gara .ris { font-family: "TRV"; font-weight: 700; font-size: 46px; line-height: 1; margin: 6px 0 4px; }
+.gara p { font-size: 14.5px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
+.vuoto { border: 1.5px dashed #b9c1c7; padding: 16px; min-height: 150px; font-size: 13.5px; line-height: 1.35; color: #6b747b; }
+
+/* 5 Intervista */
+.inte { background: var(--cielo); color: var(--blu); padding: var(--m); }
+.inte .occhio { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: -0.04em; }
+.inte .virg { font-family: "TRV"; font-variation-settings: "wght" 900, "wdth" 116, "slnt" -12; font-size: 200px; line-height: .7; height: 84px; margin-top: 26px; }
+.inte h1 { font-size: 54px; margin: 8px 0 10px; }
+.inte .chi { font-size: 17px; font-weight: 600; letter-spacing: -0.045em; margin-bottom: 20px; }
+.inte .dom { columns: 2; column-gap: 28px; }
+.inte .dom div { margin-bottom: 14px; }
+.inte .dom h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.18; margin-bottom: 7px; padding: 6px 9px 7px; background: var(--notte); color: #fff; break-after: avoid; }
+.inte .dom p { font-size: 13px; line-height: 1.36; color: var(--notte); }
+.inte .dom p + p { margin-top: 5px; }
+.inte .dom .finto { color: rgba(0,66,102,.5); }
+.inte .testa { margin-bottom: 14px; }
+.inte .testa .chi { margin-bottom: 0; }
+/* il ritratto apre la seconda colonna, sopra la terza domanda */
+.inte .dom .ritratto { break-before: column; height: 250px; margin-bottom: 16px; background: url(img/intervista.jpg) center 22%/cover; }
+
+/* Gallerie (8, 9) */
+.griglia { display: grid; gap: 6px; padding: 6px 0 0; }
+.griglia div { background: #cfd6da center/cover; position: relative; }
+.g-ardesio { grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 245px 245px; }
+.g-ardesio div:first-child { grid-row: span 2; }
+/* 8 colonne: in alto 5+3, in basso la foto di Imeri stretta (2, è piccola) e la sala larga (6) */
+.g-cene { grid-template-columns: repeat(8, 1fr); grid-template-rows: 300px 300px; margin: 0 var(--m); }
+.g-cene div:nth-child(1) { grid-column: span 5; }
+.g-cene div:nth-child(2) { grid-column: span 3; }
+.g-cene div:nth-child(3) { grid-column: span 2; }
+.g-cene div:nth-child(4) { grid-column: span 6; }
+.tab { width: 100%; border-collapse: collapse; font-size: 14px; letter-spacing: -0.03em; }
+.tab td { padding: 6px 0; border-top: 1px solid rgba(0,133,182,.3); }
+.tab td:last-child { text-align: right; font-family: "TRV"; font-weight: 700; color: var(--blu); white-space: nowrap; }
+.tab small { display: block; color: var(--blu); font-size: 11.6px; font-weight: 600; }
+
+/* 4 Il punto del mister */
+.mister { position: absolute; left: var(--m); right: var(--m); bottom: 64px; border-top: 2px solid var(--blu); padding-top: 12px; }
+.mister h3 { font-size: 22px; color: var(--blu); }
+.mister > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 10px; }
+.mister p { font-size: 11.2px; line-height: 1.34; color: var(--notte); letter-spacing: -0.02em; }
+.mister b { display: block; color: var(--blu); font-weight: 700; margin-bottom: 3px; }
+
+/* 9 Cene */
+.cene-testa { background: var(--notte); color: #fff; padding: var(--m) var(--m) 30px; }
+.cene-testa .occhio { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: -0.04em; color: var(--cielo); }
+.cene-testa h1 { font-size: 66px; margin: 34px 0 14px; }
+.cene-testa p { font-size: 18px; font-weight: 500; line-height: 1.18; letter-spacing: -0.045em; max-width: 560px; }
+.date { display: flex; gap: 10px; margin-top: 22px; }
+.date b { background: var(--cielo); color: var(--notte); font-family: "TRV"; font-weight: 700; font-weight: 400; font-size: 22px; padding: 8px 12px 6px; }
+
+/* 10 Sponsor */
+.spo { padding: var(--m); }
+.spo .occhio { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: -0.04em; color: var(--blu); border-bottom: 2px solid var(--blu); padding-bottom: 8px; }
+.spo h1 { font-size: 60px; color: var(--blu); margin: 26px 0 8px; }
+.spo .grazie { font-size: 17px; font-weight: 500; letter-spacing: -0.045em; color: var(--blu); margin-bottom: 20px; }
+.loghi { display: grid; align-items: center; justify-items: center; }
+.loghi img { object-fit: contain; }
+.loghi.primi { grid-template-columns: repeat(6, 1fr); gap: 22px 18px; padding: 24px 0; border-top: 1px solid rgba(0,133,182,.3); border-bottom: 1px solid rgba(0,133,182,.3); }
+.loghi.primi img { height: 62px; width: 100%; }
+.loghi.altri { grid-template-columns: repeat(8, 1fr); gap: 15px 16px; margin-top: 20px; }
+.loghi.altri img { height: 44px; width: 100%; }
+
+.testo.ardesio p { font-size: 14px; }
+
+/* Numeri della stagione e tabella fitta dei risultati (4, 7) */
+.numeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; font-size: 12px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--blu); }
+.numeri div { background: var(--cielo); padding: 12px 12px 10px; }
+.numeri b { display: block; font-family: "TRV"; font-weight: 700; font-weight: 400; font-size: 30px; line-height: 1; margin-bottom: 5px; }
+.numeri.quattro { grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 11px; }
+.numeri.quattro div { padding: 10px 9px 8px; }
+.numeri.quattro b { font-size: 22px; white-space: nowrap; }
+.numeri.scuro { grid-template-columns: 1fr; gap: 0; margin: 0; color: #fff; }
+.numeri.scuro div { background: none; padding: 9px 0; border-top: 1px solid rgba(149,224,252,.35); }
+.numeri.scuro b { color: var(--cielo); font-size: 34px; }
+.tab.fitta { font-size: 12.8px; }
+.tab.fitta td { padding: 4.5px 0; }
+.tab.fitta td:first-child { width: 52px; }
+.tab.fitta td:first-child small { font-size: 11px; }
+.lato.chiaro { background: var(--cielo); color: var(--notte); margin-top: 14px; }
+.lato.chiaro h3 { color: var(--blu); font-size: 22px; }
+.lato.chiaro li { border-color: rgba(0,133,182,.35); }
+.lato.chiaro li small { color: var(--blu); }
+
+/* pagina 3: lo staff completo (10 nomi) sta accanto al testo */
+.lato.staff { padding: 18px 18px; }
+.lato.staff h3 { margin-bottom: 4px; }
+.lato.staff dl { font-size: 13.5px; }
+.lato.staff dt { margin-top: 7px; font-size: 12px; }
+.volti figcaption { font-size: 8.6px; padding: 5px 1px; }
+
+/* pagina 10: Colorificio Antony, main sponsor, in una colonna sua accanto a titolo e sottotitolo (approvata il 27/12) */
+.spo-testa { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: stretch; margin: 22px 0 16px; }
+.spo-testa h1 { font-size: 50px; margin: 0 0 8px; white-space: nowrap; }
+.spo-testa .grazie { margin: 0; font-size: 15.5px; }
+.spo .main { border-left: 2px solid var(--blu); padding-left: 24px; display: flex; flex-direction: column; justify-content: center; }
+.spo .main img { display: block; width: 100%; height: auto; }
+.spo .main figcaption { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blu); margin-bottom: 10px; }
+.loghi.primi { display: flex; flex-wrap: wrap; justify-content: center; }
+.loghi.primi img { width: calc((100% - 5 * 18px) / 6); }
+/* pagina 10: l'ultima fila degli altri sponsor centrata, qualunque sia il numero dei loghi */
+.loghi.altri { display: flex; flex-wrap: wrap; justify-content: center; }
+.loghi.altri img { width: calc((100% - 7 * 16px) / 8); }
